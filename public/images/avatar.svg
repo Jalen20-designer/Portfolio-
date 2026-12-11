@@ -1,0 +1,268 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="100%" height="100%">
+  <defs>
+    <style>
+      /* ==========================================
+         LIMITED COLOR PALETTE (14-15 colors)
+         ========================================== */
+      .c-bg { fill: #EDE8E0; }          /* Warm beige background */
+      .c-out { fill: #1A1614; }         /* Dark 1px outlines */
+      .c-hair { fill: #221A16; }        /* Short dark brown/black hair */
+      .c-hair-sh { fill: #140F0D; }     /* Hair shadow tone */
+      .c-skin { fill: #FADBC3; }        /* Base light skin tone */
+      .c-skin-sh { fill: #E5B193; }     /* Skin shadow tone */
+      .c-shirt { fill: #FFFFFF; }       /* White collared shirt */
+      .c-shirt-sh { fill: #D8E4EE; }    /* Faint blue tint shading */
+      .c-desk { fill: #865636; }        /* Warm desk wood */
+      .c-desk-sh { fill: #603B23; }     /* Desk shadow */
+      .c-laptop { fill: #393C43; }      /* Dark gray laptop frame */
+      .c-laptop-lt { fill: #4F545E; }   /* Lighter gray laptop base/keys */
+      .c-scr-bg { fill: #1E2126; }      /* Dark screen background */
+      .c-glow { fill: #E8782A; }        /* Orange screen glow accent */
+      
+      /* Tiny code line syntax colors */
+      .c-c-bl { fill: #4592E6; }        /* Code blue */
+      .c-c-gr { fill: #4CD964; }        /* Code green */
+      .c-c-ye { fill: #FFCC00; }        /* Code yellow */
+      .c-c-pu { fill: #B866FF; }        /* Code purple */
+
+      /* ==========================================
+         ANIMATIONS (CSS Only, Pixel-Snapped)
+         ========================================== */
+      /* 1-pixel head nod every 5s */
+      #head {
+        animation: nod 5s steps(1) infinite;
+        transform-origin: 23px 22px;
+      }
+      
+      /* Eye blink (squash to 1px every 4s) */
+      #eyes {
+        animation: blink 4s steps(1) infinite;
+        transform-origin: 23px 15px;
+      }
+
+      /* Alternating hand typing every 0.5s */
+      #hand-left {
+        animation: type-left 0.5s steps(1) infinite;
+      }
+      #hand-right {
+        animation: type-right 0.5s steps(1) infinite;
+      }
+
+      /* Code scrolling upward 1px at a time */
+      #code-lines {
+        animation: scroll-code 2.4s steps(6) infinite;
+      }
+
+      /* Pulsing subtle orange glow */
+      #glow-pulse {
+        animation: pulse 2s ease-in-out infinite;
+      }
+
+      @keyframes nod {
+        0%, 88%, 100% { transform: translateY(0); }
+        90%, 94% { transform: translateY(1px); }
+      }
+
+      @keyframes blink {
+        0%, 94%, 98%, 100% { transform: scaleY(1); }
+        95%, 97% { transform: scaleY(0.5); }
+      }
+
+      @keyframes type-left {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-1px); }
+      }
+
+      @keyframes type-right {
+        0%, 100% { transform: translateY(-1px); }
+        50% { transform: translateY(0); }
+      }
+
+      @keyframes scroll-code {
+        0% { transform: translateY(0); }
+        100% { transform: translateY(-6px); }
+      }
+
+      @keyframes pulse {
+        0%, 100% { opacity: 0.15; }
+        50% { opacity: 0.45; }
+      }
+
+      /* Reduced motion support */
+      @media (prefers-reduced-motion: reduce) {
+        #head, #eyes, #hand-left, #hand-right, #code-lines, #glow-pulse {
+          animation: none !important;
+          transform: none !important;
+          opacity: 0.25 !important;
+        }
+      }
+    </style>
+    
+    
+    <clipPath id="screen-clip">
+      <rect x="13" y="32" width="22" height="6" />
+    </clipPath>
+  </defs>
+
+  
+  <rect width="48" height="48" class="c-bg" />
+
+  
+  <g id="desk">
+    <rect x="0" y="44" width="48" height="1" class="c-out" />
+    <rect x="0" y="45" width="48" height="1" class="c-desk-sh" />
+    <rect x="0" y="46" width="48" height="2" class="c-desk" />
+  </g>
+
+  
+  <g id="body">
+    
+    <rect x="11" y="27" width="26" height="1" class="c-out" />
+    <rect x="9" y="28" width="30" height="1" class="c-out" />
+    <rect x="7" y="29" width="34" height="1" class="c-out" />
+    <rect x="6" y="30" width="36" height="14" class="c-out" />
+    
+    <rect x="8" y="29" width="32" height="15" class="c-shirt-sh" />
+    <rect x="9" y="28" width="30" height="16" class="c-shirt" />
+    <rect x="11" y="27" width="26" height="17" class="c-shirt" />
+    
+    <rect x="17" y="25" width="14" height="1" class="c-out" />
+    <rect x="18" y="26" width="12" height="1" class="c-shirt-sh" />
+    <rect x="21" y="25" width="6" height="3" class="c-skin-sh" />
+    <rect x="22" y="25" width="4" height="2" class="c-skin" />
+    <polygon points="17,25 21,28 21,25" class="c-shirt-sh" />
+    <polygon points="31,25 27,28 27,25" class="c-shirt-sh" />
+    <rect x="18" y="25" width="3" height="1" class="c-out" />
+    <rect x="27" y="25" width="3" height="1" class="c-out" />
+    <rect x="20" y="26" width="1" height="1" class="c-out" />
+    <rect x="27" y="26" width="1" height="1" class="c-out" />
+    <rect x="23" y="27" width="2" height="1" class="c-out" />
+    <rect x="23" y="30" width="2" height="1" class="c-out" />
+  </g>
+
+  
+  <g id="head">
+    
+    <rect x="20" y="21" width="8" height="5" class="c-skin-sh" />
+    <rect x="21" y="21" width="6" height="4" class="c-skin" />
+    <rect x="20" y="21" width="1" height="5" class="c-out" />
+    <rect x="27" y="21" width="1" height="5" class="c-out" />
+
+    
+    
+    <rect x="12" y="12" width="1" height="5" class="c-out" />
+    <rect x="13" y="12" width="2" height="5" class="c-skin-sh" />
+    <rect x="14" y="13" width="1" height="3" class="c-skin" />
+    <rect x="12" y="11" width="2" height="1" class="c-out" />
+    <rect x="12" y="17" width="2" height="1" class="c-out" />
+    
+    <rect x="35" y="12" width="1" height="5" class="c-out" />
+    <rect x="33" y="12" width="2" height="5" class="c-skin-sh" />
+    <rect x="33" y="13" width="1" height="3" class="c-skin" />
+    <rect x="34" y="11" width="2" height="1" class="c-out" />
+    <rect x="34" y="17" width="2" height="1" class="c-out" />
+
+    
+    <rect x="15" y="10" width="18" height="12" class="c-out" />
+    <rect x="16" y="11" width="16" height="11" class="c-skin-sh" />
+    <rect x="17" y="11" width="14" height="10" class="c-skin" />
+    <rect x="18" y="21" width="12" height="1" class="c-skin-sh" />
+
+    
+    <rect x="18" y="3" width="12" height="1" class="c-out" />
+    <rect x="16" y="4" width="16" height="1" class="c-out" />
+    <rect x="15" y="5" width="18" height="1" class="c-out" />
+    <rect x="14" y="6" width="20" height="5" class="c-out" />
+    <rect x="18" y="4" width="12" height="1" class="c-hair" />
+    <rect x="16" y="5" width="16" height="1" class="c-hair" />
+    <rect x="15" y="6" width="18" height="1" class="c-hair" />
+    <rect x="15" y="7" width="18" height="4" class="c-hair" />
+    
+    <rect x="22" y="10" width="4" height="2" class="c-hair" />
+    <rect x="23" y="12" width="2" height="1" class="c-hair-sh" />
+    <rect x="15" y="10" width="2" height="2" class="c-hair" />
+    <rect x="31" y="10" width="2" height="2" class="c-hair" />
+    <rect x="17" y="9" width="3" height="1" class="c-hair-sh" />
+    <rect x="28" y="9" width="3" height="1" class="c-hair-sh" />
+
+    
+    <rect x="17" y="12" width="3" height="1" class="c-out" />
+    <rect x="28" y="12" width="3" height="1" class="c-out" />
+
+    
+    <g id="eyes">
+      <rect x="17" y="14" width="3" height="2" class="c-out" />
+      <rect x="28" y="14" width="3" height="2" class="c-out" />
+      <rect x="18" y="14" width="1" height="1" fill="#FFFFFF" />
+      <rect x="29" y="14" width="1" height="1" fill="#FFFFFF" />
+    </g>
+
+    
+    <rect x="23" y="17" width="2" height="1" class="c-skin-sh" />
+    <rect x="23" y="18" width="2" height="1" class="c-out" />
+
+    
+    <rect x="21" y="20" width="6" height="1" class="c-skin-sh" />
+    <rect x="22" y="20" width="4" height="1" class="c-out" />
+    <rect x="21" y="20" width="1" height="1" class="c-out" />
+    <rect x="26" y="20" width="1" height="1" class="c-out" />
+    <rect x="23" y="21" width="2" height="1" fill="#E5998A" />
+  </g>
+
+  
+  <g id="laptop">
+    
+    <rect x="11" y="30" width="26" height="10" class="c-out" />
+    <rect x="12" y="31" width="24" height="8" class="c-laptop" />
+    <rect x="13" y="32" width="22" height="6" class="c-scr-bg" />
+
+    
+    <g id="screen" clip-path="url(#screen-clip)">
+      <g id="code-lines">
+        
+        <rect x="14" y="33" width="4" height="1" class="c-c-bl" />
+        <rect x="19" y="33" width="6" height="1" class="c-c-gr" />
+        <rect x="14" y="34" width="5" height="1" class="c-c-ye" />
+        <rect x="20" y="34" width="4" height="1" class="c-c-pu" />
+        <rect x="15" y="35" width="8" height="1" class="c-c-gr" />
+        <rect x="14" y="36" width="6" height="1" class="c-c-pu" />
+        <rect x="21" y="36" width="5" height="1" class="c-c-bl" />
+        <rect x="14" y="37" width="3" height="1" class="c-c-ye" />
+        <rect x="18" y="37" width="7" height="1" class="c-c-gr" />
+        
+        <rect x="14" y="39" width="4" height="1" class="c-c-bl" />
+        <rect x="19" y="39" width="6" height="1" class="c-c-gr" />
+        <rect x="14" y="40" width="5" height="1" class="c-c-ye" />
+        <rect x="20" y="40" width="4" height="1" class="c-c-pu" />
+        <rect x="15" y="41" width="8" height="1" class="c-c-gr" />
+        <rect x="14" y="42" width="6" height="1" class="c-c-pu" />
+        <rect x="21" y="42" width="5" height="1" class="c-c-bl" />
+      </g>
+      
+      
+      <rect id="glow-pulse" x="13" y="32" width="22" height="6" class="c-glow" opacity="0.25" style="mix-blend-mode: screen; pointer-events: none;" />
+      <rect x="33" y="33" width="1" height="1" class="c-glow" />
+    </g>
+
+    
+    <rect x="9" y="39" width="30" height="5" class="c-out" />
+    <rect x="10" y="40" width="28" height="4" class="c-laptop-lt" />
+    <rect x="11" y="41" width="26" height="1" class="c-out" />
+  </g>
+
+  
+  <g id="hands">
+    
+    <g id="hand-left">
+      <rect x="13" y="40" width="5" height="3" class="c-out" />
+      <rect x="14" y="40" width="3" height="2" class="c-skin" />
+      <rect x="14" y="42" width="3" height="1" class="c-skin-sh" />
+    </g>
+    
+    <g id="hand-right">
+      <rect x="30" y="40" width="5" height="3" class="c-out" />
+      <rect x="31" y="40" width="3" height="2" class="c-skin" />
+      <rect x="31" y="42" width="3" height="1" class="c-skin-sh" />
+    </g>
+  </g>
+</svg>
